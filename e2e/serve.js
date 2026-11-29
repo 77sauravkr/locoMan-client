@@ -16,6 +16,8 @@ const TYPES = {
   ".html": "text/html",
   ".png": "image/png",
   ".webmanifest": "application/manifest+json",
+  ".jpg": "image/jpeg",
+  ".mp4": "video/mp4",
 };
 
 http

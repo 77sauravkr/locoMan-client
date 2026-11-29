@@ -5,6 +5,10 @@
       "destination": "https://locoman-server.vercel.app/api/:path*"
     },
     {
+      "source": "/demo",
+      "destination": "/demo/index.html"
+    },
+    {
       "source": "/((?!api/).*)",
       "destination": "/index.html"
     }

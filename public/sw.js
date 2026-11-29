@@ -1,5 +1,5 @@
 // Keeps the app itself available offline. API responses are never cached here.
-const CACHE = "locoman-shell-v2";
+const CACHE = "locoman-shell-v3";
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
@@ -36,7 +36,8 @@ async function save(key, response) {
 self.addEventListener("fetch", (event) => {
   const { request } = event;
   const url = new URL(request.url);
-  if (request.method !== "GET" || url.origin !== self.location.origin || url.pathname.startsWith("/api/")) return;
+  // The demo page is not part of the app: caching it as "/" would replace the offline copy.
+  if (request.method !== "GET" || url.origin !== self.location.origin || /^\/(api|demo)(\/|$)/.test(url.pathname)) return;
 
   // Pages: newest from the network, saved copy when offline.
   if (request.mode === "navigate") {

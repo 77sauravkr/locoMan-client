@@ -5,6 +5,10 @@ Server: https://github.com/77sauravkr/Locoman-server
 
 React, Vite, Tailwind CSS.
 
+**Demo:** [video and every feature](https://locoman-client.vercel.app/demo) · [screenshots on GitHub](DEMO.md) · [live app](https://locoman-client.vercel.app)
+
+<a href="https://locoman-client.vercel.app/demo"><img src="public/demo/shots/13-itinerary.jpg" alt="LocoMan trip plan; opens the demo" width="800"></a>
+
 ## Features
 
 - Streaming replies with Markdown and Google Maps links for places
