@@ -40,27 +40,6 @@ async function startServers() {
   };
 }
 
-// A drawing to ask the "photo question" about, so no one else's photo is used.
-async function samplePhoto(browser, file) {
-  const arch = (x, y) => `<path d="M${x} ${y + 46}v-28a15 15 0 0 1 30 0v28z" fill="#7c2d3a" stroke="#fff3e0" stroke-width="3"/>`;
-  let windows = "";
-  for (let row = 0; row < 4; row++) {
-    const count = 4 + row * 2;
-    for (let i = 0; i < count; i++) windows += arch(400 - count * 22 + i * 44 + 7, 130 + row * 80);
-  }
-  let tiers = "";
-  for (let row = 0; row < 4; row++) {
-    const width = (4 + row * 2) * 44 + 30;
-    tiers += `<rect x="${400 - width / 2}" y="${112 + row * 80}" width="${width}" height="82" fill="#d9776b" stroke="#fff3e0" stroke-width="4"/>`;
-  }
-  const page = await browser.newPage({ viewport: { width: 800, height: 500 } });
-  await page.setContent(
-    `<body style="margin:0"><svg xmlns="http://www.w3.org/2000/svg" width="800" height="500"><rect width="800" height="500" fill="#bfe3f5"/>${tiers}<path d="M300 112a100 70 0 0 1 200 0z" fill="#c8665c" stroke="#fff3e0" stroke-width="4"/>${windows}<rect y="434" width="800" height="66" fill="#c9a27e"/></svg></body>`,
-  );
-  await page.screenshot({ path: file });
-  await page.close();
-}
-
 // Caption bar and a visible pointer, for the video only.
 const OVERLAY = () => {
   addEventListener("DOMContentLoaded", () => {
@@ -133,7 +112,7 @@ async function tour(browser, { video, photo, ticket }) {
   await shot("01-login");
   await caption("Create an account: no email needed");
   await click(button("New here? Create an account"));
-  await type(page.getByLabel("Username or email"), "aarav");
+  await type(page.getByLabel("Username or email"), "Sourav");
   await type(page.getByLabel("Password"), PASSWORD);
   await shot("02-sign-up");
   await click(button("Create account"));
@@ -247,7 +226,7 @@ async function tour(browser, { video, photo, ticket }) {
 
   await caption("Split expenses and see who pays whom");
   await tab("Budget");
-  for (const friend of ["Priya", "Rohan"]) {
+  for (const friend of ["Umang Anand", "Ujwal"]) {
     await type(page.getByLabel("Person name"), friend);
     await click(button("Add"));
     await page.getByRole("checkbox", { name: friend }).waitFor();
@@ -296,7 +275,7 @@ async function tour(browser, { video, photo, ticket }) {
   const friend = await friendContext.newPage();
   await friend.goto("/");
   await friend.getByRole("button", { name: "New here? Create an account" }).click();
-  await friend.getByLabel("Username or email").fill("priya");
+  await friend.getByLabel("Username or email").fill("Ujwal");
   await friend.getByLabel("Password").fill(PASSWORD);
   await friend.getByRole("button", { name: "Create account" }).click();
   await friend.getByRole("button", { name: "I have saved it" }).click();
@@ -308,7 +287,7 @@ async function tour(browser, { video, photo, ticket }) {
   await friend.getByText("Let's reach before sunrise!").waitFor();
   await friendContext.close();
 
-  await page.getByText("priya", { exact: true }).waitFor();
+  await page.getByText("Ujwal", { exact: true }).waitFor();
   await shot("23-invite-and-publish");
 
   await caption("Friends vote and comment; changes appear live");
@@ -361,7 +340,7 @@ async function tour(browser, { video, photo, ticket }) {
     const phoneContext = await browser.newContext({ ...options, viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, serviceWorkers: "block" });
     const phone = await phoneContext.newPage();
     await phone.goto("/");
-    await phone.getByLabel("Username or email").fill("aarav");
+    await phone.getByLabel("Username or email").fill("Sourav");
     await phone.getByLabel("Password").fill(PASSWORD);
     await phone.getByRole("button", { name: "Log in" }).click();
     await phone.getByRole("heading", { name: "Where to next?" }).waitFor();
@@ -386,11 +365,9 @@ const browser = await chromium.launch({
   executablePath: process.env.PW_EXECUTABLE || undefined,
   args: ["--use-fake-device-for-media-stream", "--use-fake-ui-for-media-stream"],
 });
-const scratch = mkdtempSync(path.join(tmpdir(), "locoman-demo-"));
 try {
   mkdirSync(path.join(out, "shots"), { recursive: true });
-  const photo = path.join(scratch, "palace.png");
-  await samplePhoto(browser, photo);
+  const photo = path.join(import.meta.dirname, "hawa-mahal.jpg");
   const ticket = Buffer.from("%PDF-1.4\n% sample ticket used only for the demo\n");
   for (const video of [false, true]) {
     console.log(video ? "Recording the video..." : "Taking screenshots...");
@@ -406,5 +383,4 @@ try {
   console.log("Done. See public/demo/ and DEMO.md");
 } finally {
   await browser.close();
-  rmSync(scratch, { recursive: true });
 }

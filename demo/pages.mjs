@@ -8,7 +8,7 @@ const LIVE = "https://locoman-client.vercel.app";
 const CLIENT = "https://github.com/77sauravkr/locoMan-client";
 const SERVER = "https://github.com/77sauravkr/Locoman-server";
 const NOTE =
-  "Recorded on a local copy of the app with sample AI answers and made-up users. The interface and server are the real code; weather, exchange rates and map are real public services.";
+  "Recorded on a local copy of the app with sample AI answers and sample trip data. The interface and server are the real code; weather, exchange rates and map are real public services.";
 
 const SECTIONS = [
   ["Account", [

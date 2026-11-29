@@ -2,7 +2,7 @@
 
 **[Watch the video and see every feature](https://locoman-client.vercel.app/demo)** · [Live app](https://locoman-client.vercel.app) · [Server code](https://github.com/77sauravkr/Locoman-server)
 
-Recorded on a local copy of the app with sample AI answers and made-up users. The interface and server are the real code; weather, exchange rates and map are real public services.
+Recorded on a local copy of the app with sample AI answers and sample trip data. The interface and server are the real code; weather, exchange rates and map are real public services.
 
 Video file: [public/demo/locoman-demo.mp4](public/demo/locoman-demo.mp4)
 
