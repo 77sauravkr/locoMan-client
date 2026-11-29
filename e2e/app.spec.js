@@ -40,7 +40,7 @@ async function planTrip(page) {
 test("sign up, log out and log back in", async ({ page }) => {
   const name = await signUp(page);
   // The build can pass with the styles missing, if Tailwind does not scan a file type.
-  await expect(page.getByRole("button", { name: "New chat", exact: true })).toHaveCSS("background-color", "rgb(10, 143, 111)");
+  await expect(page.getByRole("button", { name: "New chat", exact: true })).toHaveCSS("background-color", "rgb(124, 58, 237)");
   await page.reload();
   await expect(page.getByText(name)).toBeVisible();
   await page.getByRole("button", { name: "Log out" }).click();

@@ -1,5 +1,5 @@
 // Keeps the app itself available offline. API responses are never cached here.
-const CACHE = "locoman-shell-v3";
+const CACHE = "locoman-shell-v5";
 
 self.addEventListener("install", (event) => {
   event.waitUntil(

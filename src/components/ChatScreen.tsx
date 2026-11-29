@@ -3,16 +3,16 @@ import { useEffect, useRef, useState } from "react";
 import Composer from "./Composer";
 import Message from "./Message";
 import LiveVoice from "./LiveVoice";
-import Icon from "./Icon";
+import Icon, { type IconName } from "./Icon";
 import { api } from "../lib/api";
 import { canSpeak, speak, stopSpeaking } from "../lib/speech";
 import { downloadFile } from "../lib/download";
 
-const SUGGESTIONS = [
-  "Plan a 3-day trip to Jaipur under ₹10,000",
-  "Best street food in Old Delhi",
-  "Goa ya Gokarna: kahan jaana chahiye?",
-  "Packing list for Ladakh in June",
+const SUGGESTIONS: { text: string; icon: IconName }[] = [
+  { text: "Plan a 3-day trip to Jaipur under ₹10,000", icon: "map" },
+  { text: "Best street food in Old Delhi", icon: "food" },
+  { text: "Goa ya Gokarna: kahan jaana chahiye?", icon: "compass" },
+  { text: "Packing list for Ladakh in June", icon: "bag" },
 ];
 const FOLLOW_UPS = ["Day-wise plan banao", "Budget breakdown do", "Local food kya try karun?", "Wahan kaise pahunchun?"];
 const PHOTO_QUESTION = "What is this place or thing, and what should a traveller know about it?";
@@ -196,13 +196,15 @@ export default function ChatScreen({ chatId, onChat, onChatFailed }: Props) {
         <div className="mx-auto flex min-h-full w-full max-w-3xl flex-col gap-5 px-4 py-6" aria-live="polite" aria-busy={Boolean(pending)}>
           {loading && <p className="m-auto animate-pulse text-slate-500">Loading chat...</p>}
           {!loading && messages.length === 0 && !pending && (
-            <div className="m-auto w-full text-center">
-              <h2 className="text-2xl font-bold">Where to next?</h2>
-              <p className="mt-1 text-slate-500">Ask by text or tap the mic.</p>
-              <div className="mt-6 grid gap-2 sm:grid-cols-2">
+            <div className="m-auto w-full animate-rise text-center">
+              <img src="/favicon.svg" alt="" className="mx-auto mb-5 h-16 w-16 rounded-2xl shadow-float" />
+              <h2 className="text-gradient text-3xl font-bold sm:text-5xl">Where to next?</h2>
+              <p className="mt-2 text-lg text-slate-500">Ask by text or tap the mic.</p>
+              <div className="mt-8 grid gap-3 sm:grid-cols-2">
                 {SUGGESTIONS.map((s) => (
-                  <button key={s} className="rounded-xl border border-slate-200 p-3 text-left text-sm transition hover:border-brand-500 hover:bg-brand-50 dark:border-slate-800 dark:hover:bg-slate-900" onClick={() => send(s)}>
-                    {s}
+                  <button key={s.text} className="card flex items-center gap-3 p-4 text-left text-sm font-medium transition hover:-translate-y-0.5 hover:shadow-float" onClick={() => send(s.text)}>
+                    <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-brand text-white shadow-glow"><Icon name={s.icon} /></span>
+                    {s.text}
                   </button>
                 ))}
               </div>

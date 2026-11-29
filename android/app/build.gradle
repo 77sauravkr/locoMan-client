@@ -1,0 +1,42 @@
+plugins {
+    id "com.android.application"
+}
+
+// A release build is signed only when a keystore is supplied (see android/README.md).
+def keystore = System.getenv("LOCOMAN_KEYSTORE")
+
+android {
+    namespace "com.sauravkr.locoman"
+    compileSdk 36
+
+    defaultConfig {
+        applicationId "com.sauravkr.locoman"
+        minSdk 23
+        targetSdk 36
+        versionCode 1
+        versionName "1.0"
+    }
+
+    signingConfigs {
+        if (keystore) {
+            release {
+                storeFile file(keystore)
+                storePassword System.getenv("LOCOMAN_KEYSTORE_PASSWORD")
+                keyAlias "locoman"
+                keyPassword System.getenv("LOCOMAN_KEYSTORE_PASSWORD")
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            if (keystore) signingConfig signingConfigs.release
+        }
+    }
+}
+
+dependencies {
+    // Google's library for showing a web app full screen in the user's own browser engine.
+    implementation "com.google.androidbrowserhelper:androidbrowserhelper:2.6.2"
+}

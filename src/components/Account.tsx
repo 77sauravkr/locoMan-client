@@ -31,11 +31,11 @@ function Section({ title, children, onSubmit, button, danger }: SectionProps) {
     }
   };
   return (
-    <form onSubmit={submit} className={`space-y-3 rounded-2xl border p-4 ${danger ? "border-red-300 dark:border-red-900" : "border-slate-200 dark:border-slate-800"}`}>
+    <form onSubmit={submit} className={`card space-y-3 p-5 ${danger ? "!border-red-300 dark:!border-red-900" : ""}`}>
       <h3 className="font-semibold">{title}</h3>
       {children}
       {state.message && <p role="status" className={`text-sm ${state.ok ? "text-brand-600" : "text-red-600"}`}>{state.message}</p>}
-      <button className={danger ? "rounded-xl bg-red-600 px-4 py-2.5 font-semibold text-white disabled:opacity-50" : "btn-primary"} disabled={state.busy}>
+      <button className={danger ? "rounded-full bg-red-600 px-5 py-2.5 font-semibold text-white disabled:opacity-50" : "btn-primary"} disabled={state.busy}>
         {state.busy ? "Please wait..." : button}
       </button>
     </form>

@@ -52,6 +52,10 @@ vercel.json         /api rewrite, single-page fallback, security headers
 
 Full system design and roadmap: [server ARCHITECTURE.md](https://github.com/77sauravkr/Locoman-server/blob/main/ARCHITECTURE.md).
 
+## Android app
+
+The same web app packaged for Android, no second code base: [android/README.md](android/README.md).
+
 ## Run locally
 
 Start the server first (see its README), then:

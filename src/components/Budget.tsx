@@ -43,7 +43,7 @@ export default function Budget({ trip, readOnly, onAdd, onRemove, onSave }: Prop
 
   return (
     <div className="space-y-5">
-      <p className="text-lg">Total spent: <strong>{rupees(total)}</strong></p>
+      <p className="rounded-3xl bg-gradient-to-br from-violet-600 via-fuchsia-700 to-indigo-900 p-5 text-white shadow-float">Total spent: <strong className="mt-1 block text-4xl font-semibold tracking-tight">{rupees(total)}</strong></p>
 
       <section>
         <h3 className="mb-2 font-semibold">People</h3>
@@ -57,7 +57,7 @@ export default function Budget({ trip, readOnly, onAdd, onRemove, onSave }: Prop
       </section>
 
       {!readOnly && (
-        <form onSubmit={add} className="space-y-3 rounded-2xl border border-slate-200 p-3 dark:border-slate-800">
+        <form onSubmit={add} className="card space-y-3 p-4">
           <h3 className="font-semibold">Add expense</h3>
           <div className="flex gap-2">
             <input className="field !py-2" name="description" placeholder="Hotel, cab, dinner..." required maxLength={120} aria-label="Description" />

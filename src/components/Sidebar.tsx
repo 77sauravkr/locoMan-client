@@ -1,7 +1,8 @@
 import type { FormEvent } from "react";
 import type { Chat, User } from "../types";
 import { useState } from "react";
-import Icon, { type IconName } from "./Icon";
+import Icon from "./Icon";
+import { LINKS } from "../lib/links";
 import { useInstall } from "../hooks/useInstall";
 
 interface RowProps {
@@ -41,7 +42,7 @@ function ChatRow({ chat, active, onSelect, onRename, onDelete }: RowProps) {
   }
 
   return (
-    <div className={`group flex items-center rounded-xl ${active ? "bg-brand-100 dark:bg-slate-800" : "hover:bg-slate-100 dark:hover:bg-slate-800/60"}`}>
+    <div className={`group flex items-center rounded-xl ${active ? "bg-white shadow-card dark:bg-slate-800" : "hover:bg-slate-200/50 dark:hover:bg-slate-800/60"}`}>
       <button className="min-w-0 flex-1 truncate px-3 py-2 text-left text-sm" onClick={() => onSelect(chat.chatId)} aria-current={active ? "true" : undefined}>
         {chat.title}
       </button>
@@ -56,13 +57,6 @@ function ChatRow({ chat, active, onSelect, onRename, onDelete }: RowProps) {
     </div>
   );
 }
-
-const LINKS: { path: string; section: string; label: string; icon: IconName }[] = [
-  { path: "/", section: "", label: "Chat", icon: "chat" },
-  { path: "/discover", section: "discover", label: "Discover", icon: "compass" },
-  { path: "/trips", section: "trips", label: "My trips", icon: "map" },
-  { path: "/account", section: "account", label: "Account", icon: "user" },
-];
 
 interface Props extends Omit<RowProps, "chat" | "active"> {
   chats: Chat[];
@@ -84,15 +78,15 @@ export default function Sidebar({ chats, activeId, section = "", open, user, onC
   return (
     <>
       {open && <div className="fixed inset-0 z-20 bg-black/40 md:hidden" onClick={onClose} aria-hidden="true" />}
-      <aside className={`fixed inset-y-0 left-0 z-30 flex w-72 flex-col border-r border-slate-200 bg-slate-50 transition dark:border-slate-800 dark:bg-slate-900 md:visible md:static md:translate-x-0 ${open ? "visible translate-x-0" : "invisible -translate-x-full"}`}>
-        <div className="flex items-center gap-2 p-3">
-          <img src="/favicon.svg" alt="" className="h-8 w-8" />
-          <span className="flex-1 text-lg font-bold">LocoMan</span>
+      <aside className={`fixed inset-y-0 left-0 z-30 flex w-72 flex-col border-r border-white/60 bg-slate-50/90 backdrop-blur-xl transition dark:border-white/10 dark:bg-slate-900/90 md:bg-white/45 md:dark:bg-slate-900/40 md:visible md:static md:translate-x-0 ${open ? "visible translate-x-0" : "invisible -translate-x-full"}`}>
+        <div className="flex items-center gap-2.5 px-4 pb-3 pt-4">
+          <img src="/favicon.svg" alt="" className="h-8 w-8 rounded-lg shadow-card" />
+          <span className="flex-1 text-lg font-semibold tracking-tight">LocoMan</span>
           <button className="icon-btn md:hidden" onClick={onClose} aria-label="Close menu"><Icon name="close" /></button>
         </div>
         <div className="space-y-1 px-3 pb-3">
           {LINKS.map((link) => (
-            <button key={link.path} className={`flex w-full items-center gap-2 rounded-xl px-3 py-2 text-sm font-medium ${section === link.section ? "bg-brand-100 text-brand-700 dark:bg-slate-800 dark:text-brand-100" : "hover:bg-slate-100 dark:hover:bg-slate-800/60"}`} onClick={() => onNavigate(link.path)}>
+            <button key={link.path} className={`flex w-full items-center gap-2 rounded-xl px-3 py-2 text-sm font-medium ${section === link.section ? "bg-white text-brand-700 shadow-card dark:bg-slate-800 dark:text-brand-100" : "text-slate-600 hover:bg-slate-200/50 dark:text-slate-300 dark:hover:bg-slate-800/60"}`} onClick={() => onNavigate(link.path)}>
               <Icon name={link.icon} className="h-4 w-4" /> {link.label}
             </button>
           ))}
@@ -118,7 +112,8 @@ export default function Sidebar({ chats, activeId, section = "", open, user, onC
           <button className="chip mx-3 mb-2" onClick={install}>Install app</button>
         )}
         <div className="flex items-center gap-2 border-t border-slate-200 p-3 dark:border-slate-800">
-          <span className="min-w-0 flex-1 truncate text-sm">{user.username}</span>
+          <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-gradient-to-br from-violet-500 to-pink-500 text-sm font-semibold uppercase text-white" aria-hidden="true">{user.username[0]}</span>
+          <span className="min-w-0 flex-1 truncate text-sm font-medium">{user.username}</span>
           <button className="icon-btn" onClick={onLogout} aria-label="Log out"><Icon name="logout" /></button>
         </div>
       </aside>

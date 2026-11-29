@@ -163,22 +163,25 @@ export default function Itinerary({ trip, readOnly, onSave, reactions }: Props) 
       {!readOnly && <AskAi trip={trip} onSave={onSave} />}
       {trip.days.map((day, d) => (
         <section key={d}>
-          <h3 className="mb-2 flex flex-wrap items-center gap-2 font-semibold">
+          <h3 className="mb-3 mt-6 flex flex-wrap items-center gap-2 text-lg font-semibold">
             {day.title}
             {!readOnly && shortestOrder(day.items) !== day.items && (
               <button className="chip !py-0.5 text-xs font-normal print:hidden" onClick={() => optimise(d)} title="Reorder by distance, keeping the first stop. Times stay in their slots.">Shorten route</button>
             )}
           </h3>
           {day.items.length === 0 && <p className="text-sm text-slate-500">Nothing planned yet.</p>}
-          <ol className="space-y-2">
+          <ol className="relative space-y-3 before:absolute before:bottom-6 before:left-[13px] before:top-6 before:w-px before:bg-slate-300 dark:before:bg-slate-700 print:before:hidden">
             {day.items.map((item, i) => (
-              <li key={item.id || i} className="rounded-xl border border-slate-200 p-3 dark:border-slate-800">
-                <p className="font-medium">
+              <li key={item.id || i} className="relative pl-10">
+                <span className="absolute left-0 top-3 grid h-7 w-7 place-items-center rounded-full bg-brand-600 text-xs font-semibold text-white ring-4 ring-slate-50 dark:ring-slate-950 print:hidden" aria-hidden="true">{i + 1}</span>
+                <div className="card p-4">
+                <p className="font-semibold">
                   {item.time && <span className="mr-2 text-sm text-slate-500">{item.time}</span>}
                   <a className="hover:underline" href={mapsLink(item, trip.destination)} target="_blank" rel="noopener noreferrer">{item.name}</a>
                 </p>
                 {item.notes && <p className="mt-1 text-sm text-slate-500">{item.notes}</p>}
                 {!readOnly && <Reactions item={item} trip={trip} actions={reactions} />}
+                </div>
               </li>
             ))}
           </ol>

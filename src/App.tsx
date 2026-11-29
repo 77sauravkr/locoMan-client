@@ -11,6 +11,7 @@ import Account from "./components/Account";
 import Privacy from "./components/Privacy";
 import RecoveryCode from "./components/RecoveryCode";
 import Icon from "./components/Icon";
+import TabBar from "./components/TabBar";
 import { useTheme } from "./hooks/useTheme";
 import { api, type ApiError } from "./lib/api";
 import type { Chat, User } from "./types";
@@ -219,11 +220,11 @@ export default function App() {
         onLogout={logout}
       />
       <main className="flex min-w-0 flex-1 flex-col">
-        <header className="flex items-center gap-2 border-b border-slate-200 px-3 py-2 dark:border-slate-800">
+        <header className="glass z-10 flex items-center gap-2 border-b px-3 py-2">
           <button className="icon-btn md:hidden" onClick={() => setMenuOpen(true)} aria-label="Open menu">
             <Icon name="menu" />
           </button>
-          <h1 className="min-w-0 flex-1 truncate font-semibold">{title}</h1>
+          <h1 className="min-w-0 flex-1 truncate text-[17px] font-semibold">{title}</h1>
           <button className="icon-btn" onClick={toggleTheme} aria-label={dark ? "Use light theme" : "Use dark theme"}>
             <Icon name={dark ? "sun" : "moon"} />
           </button>
@@ -244,6 +245,7 @@ export default function App() {
             {section === "privacy" && <Privacy />}
           </div>
         )}
+        <TabBar section={section || ""} onNavigate={go} />
       </main>
       {recoveryCode && <RecoveryCode code={recoveryCode} onClose={() => setRecoveryCode("")} />}
     </div>

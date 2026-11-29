@@ -2,6 +2,7 @@ import type { FormEvent } from "react";
 import type { Idea } from "../types";
 import { useState } from "react";
 import { api } from "../lib/api";
+import { cover } from "../lib/cover";
 
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 const INTERESTS = ["Mountains", "Beaches", "History", "Food", "Adventure", "Spiritual", "Wildlife"];
@@ -32,9 +33,9 @@ export default function Discover() {
   };
 
   return (
-    <div className="mx-auto w-full max-w-2xl space-y-5 px-4 py-6">
-      <form onSubmit={submit} className="space-y-3 rounded-2xl border border-slate-200 p-4 dark:border-slate-800">
-        <h2 className="font-semibold">Where should I go?</h2>
+    <div className="mx-auto w-full max-w-3xl animate-rise space-y-6 px-4 py-6">
+      <form onSubmit={submit} className="card space-y-3 p-5">
+        <h2 className="text-xl font-semibold">Where should I go?</h2>
         <div className="grid gap-3 sm:grid-cols-2">
           <input className="field" name="from" placeholder="From (your city)" maxLength={80} aria-label="Starting city" />
           <input className="field" name="budget" placeholder="Budget, e.g. ₹15,000" maxLength={60} aria-label="Budget" />
@@ -55,14 +56,16 @@ export default function Discover() {
         <button className="btn-primary" disabled={busy}>{busy ? "Finding places..." : "Suggest places"}</button>
         {error && <p role="alert" className="text-sm text-red-600">{error}</p>}
       </form>
-      <ul className="space-y-3">
+      <ul className="grid gap-4 sm:grid-cols-2">
         {ideas.map((idea) => (
-          <li key={idea.place} className="rounded-2xl border border-slate-200 p-4 dark:border-slate-800">
-            <h3 className="text-lg font-bold">{idea.place}</h3>
+          <li key={idea.place} className="card flex animate-rise flex-col overflow-hidden">
+            <h3 className={`flex min-h-28 items-end p-4 text-2xl font-semibold text-white ${cover(idea.place)}`}>{idea.place}</h3>
+            <div className="flex flex-1 flex-col items-start p-4">
             <p className="text-sm text-slate-500">{[idea.cost, idea.bestTime && `Best: ${idea.bestTime}`].filter(Boolean).join(" · ")}</p>
             <p className="mt-2">{idea.why}</p>
             <ul className="mt-2 list-disc pl-5 text-sm">{idea.highlights.map((h) => <li key={h}>{h}</li>)}</ul>
             <button className="btn-primary mt-3 !py-2" onClick={() => plan(idea)}>Plan this trip</button>
+            </div>
           </li>
         ))}
       </ul>
