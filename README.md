@@ -36,11 +36,13 @@ flowchart LR
 ```
 
 ```text
-src/App.jsx         session, routing, offline mode
+src/App.tsx         session, routing, offline mode
 src/components/     one file per page or trip tab
 src/lib/            logic without React; split, route and calendar code is unit tested
+src/types.ts        shapes the API returns
 src/hooks/          theme, voice recording, install prompt
 public/sw.js        offline cache (never caches API responses)
+e2e/                browser tests (Playwright)
 vercel.json         /api rewrite, single-page fallback, security headers
 ```
 
@@ -55,7 +57,11 @@ npm install
 npm run dev     # http://localhost:5182
 ```
 
-`npm run lint`, `npm test` and `npm run build` are what CI runs.
+`npm run typecheck`, `npm run lint`, `npm test`, `npm run build` and `npm run e2e` are what CI runs.
+
+`npm run e2e` builds the app and drives it in a real browser with the headers from `vercel.json`.
+It needs the server repository next to this one (or `SERVER_DIR`), its dependencies installed, a local
+MongoDB (`MONGODB_URI_E2E`), and once: `npx playwright install chromium`.
 
 ## Deploy (Vercel)
 
