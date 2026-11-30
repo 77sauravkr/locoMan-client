@@ -9,7 +9,7 @@ import { api, type ApiError } from "../lib/api";
 import type { ReactionActions } from "./Reactions";
 import { offline } from "../lib/offline";
 import { navigate } from "../lib/router";
-import { cover } from "../lib/cover";
+import TripPass from "./TripPass";
 
 const TripMap = lazy(() => import("./TripMap"));
 const TABS = ["Plan", "Map", "Budget", "Packing", "Info", "Group"];
@@ -101,14 +101,11 @@ export default function TripPage({ id, userId, isOffline }: { id: string; userId
   return (
     <div className="mx-auto w-full max-w-3xl px-4 py-4">
       <button className="text-sm text-brand-600 hover:underline" onClick={() => navigate("/trips")}>← All trips</button>
-      <div className={`mt-2 flex min-h-36 flex-col justify-end rounded-3xl p-5 text-white shadow-card print:min-h-0 print:p-0 print:text-black ${cover(trip.destination || trip.title)}`}>
-        <h2 className="text-3xl font-semibold drop-shadow-sm">{trip.title}</h2>
-        <p className="mt-1 text-sm text-white/90 print:text-black">{[trip.destination, trip.startDate, `${trip.days.length} day(s)`].filter(Boolean).join(" · ")}</p>
-      </div>
+      <TripPass title={trip.title} destination={trip.destination} startDate={trip.startDate} days={trip.days} />
       {stale && <p className="mt-2 rounded-xl bg-amber-100 px-3 py-2 text-sm text-amber-900">Offline: showing the copy saved on this device.</p>}
-      <div className="my-4 flex gap-1 overflow-x-auto rounded-full bg-white/50 p-1 backdrop-blur-xl dark:bg-white/5" role="tablist">
+      <div className="my-4 flex gap-1 overflow-x-auto rounded-full bg-slate-200/60 p-1 dark:bg-slate-900" role="tablist">
         {TABS.map((t) => (
-          <button key={t} role="tab" aria-selected={tab === t} className={`flex-1 whitespace-nowrap rounded-full px-4 py-1.5 text-sm font-medium transition ${tab === t ? "bg-brand text-white shadow-glow" : "text-slate-500 hover:text-slate-900 dark:hover:text-white"}`} onClick={() => setTab(t)}>{t}</button>
+          <button key={t} role="tab" aria-selected={tab === t} className={`flex-1 whitespace-nowrap rounded-full px-4 py-1.5 text-sm font-medium transition ${tab === t ? "bg-white text-slate-900 shadow-sm dark:bg-slate-700 dark:text-white" : "text-slate-500 hover:text-slate-900 dark:hover:text-white"}`} onClick={() => setTab(t)}>{t}</button>
         ))}
       </div>
       {error && <p role="alert" className="mb-3 rounded-xl bg-red-50 px-3 py-2 text-sm text-red-700 dark:bg-red-950 dark:text-red-200">{error}</p>}

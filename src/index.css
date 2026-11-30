@@ -7,16 +7,6 @@
   .dark { color-scheme: dark; }
   body { @apply bg-slate-50 text-slate-900 antialiased dark:bg-slate-950 dark:text-slate-100; -webkit-tap-highlight-color: transparent; }
   h1, h2, h3 { letter-spacing: -0.018em; }
-  /* Soft colour clouds behind everything, so the frosted surfaces have something to frost. */
-  body::before {
-    content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
-    background:
-      radial-gradient(42rem 34rem at 8% -6%, rgb(167 139 250 / 0.42), transparent 70%),
-      radial-gradient(38rem 32rem at 104% 8%, rgb(244 114 182 / 0.30), transparent 70%),
-      radial-gradient(46rem 36rem at 70% 110%, rgb(56 189 248 / 0.28), transparent 70%),
-      radial-gradient(30rem 26rem at 0% 100%, rgb(251 191 36 / 0.16), transparent 70%);
-  }
-  .dark body::before { opacity: 0.6; }
   /* The quiet grey is too faint on dark surfaces. */
   .dark .text-slate-500 { color: theme("colors.slate.400"); }
   :focus-visible { @apply outline outline-2 outline-offset-2 outline-brand-500; }
@@ -29,19 +19,17 @@
   aside, header, [role="tablist"], nav { display: none !important; }
   html, body, #root, #root > div, main, main > div { height: auto !important; overflow: visible !important; display: block !important; }
   body { background: #fff !important; color: #000 !important; }
-  body::before { display: none; }
 }
 
 @layer components {
-  .btn-primary { @apply rounded-full bg-brand-600 bg-brand px-5 py-2.5 font-semibold text-white shadow-glow transition hover:brightness-110 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50; }
-  .icon-btn { @apply grid h-10 w-10 shrink-0 place-items-center rounded-full text-slate-500 transition hover:bg-brand-100/70 hover:text-brand-700 disabled:opacity-40 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white; }
+  .btn-primary { @apply rounded-full bg-brand-600 px-5 py-2.5 font-semibold text-white transition hover:bg-brand-700 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50; }
+  .icon-btn { @apply grid h-10 w-10 shrink-0 place-items-center rounded-full text-slate-500 transition hover:bg-slate-200/60 hover:text-slate-900 disabled:opacity-40 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white; }
   .map-pin { @apply grid h-6 w-[34px] place-items-center rounded-full border-2 border-white bg-brand-600 text-xs font-bold text-white shadow; }
-  .chip { @apply rounded-full border border-white/70 bg-white/60 px-3.5 py-1.5 text-sm text-slate-600 shadow-sm transition hover:border-brand-500 hover:text-brand-700 active:scale-[0.98] dark:border-white/10 dark:bg-white/5 dark:text-slate-300 dark:hover:text-white; }
-  .field { @apply w-full rounded-xl border border-brand-600/10 bg-white/60 px-4 py-3 outline-none transition placeholder:text-slate-500 focus:border-brand-500 focus:bg-white focus:ring-4 focus:ring-brand-500/15 dark:border-white/10 dark:bg-white/5 dark:focus:bg-slate-900; }
-  .card { @apply rounded-2xl border border-white/70 bg-white/65 shadow-card dark:border-white/10 dark:bg-white/[0.06]; }
+  .chip { @apply rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-sm text-slate-600 shadow-sm transition hover:border-brand-500 hover:text-brand-700 active:scale-[0.98] dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:text-white; }
+  .field { @apply w-full rounded-xl border border-transparent bg-slate-100 px-4 py-3 outline-none transition placeholder:text-slate-500 focus:border-brand-500 focus:bg-white focus:ring-4 focus:ring-brand-500/15 dark:bg-slate-800 dark:focus:bg-slate-900; }
+  .card { @apply rounded-2xl border border-slate-200/80 bg-white shadow-card dark:border-slate-800 dark:bg-slate-900; }
   /* Frosted bars, as on phones. */
-  .glass { @apply border-white/60 bg-white/55 backdrop-blur-xl backdrop-saturate-150 dark:border-white/10 dark:bg-slate-950/55; }
-  .text-gradient { @apply bg-brand bg-clip-text text-transparent dark:brightness-150; }
+  .glass { @apply border-slate-200/70 bg-white/75 backdrop-blur-xl backdrop-saturate-150 dark:border-slate-800 dark:bg-slate-950/75; }
 }
 
 /* On a phone the tab bar gets out of the way of the keyboard. */

@@ -43,19 +43,19 @@ export default function AuthPage({ onAuth, joining }: { onAuth: (user: User, rec
   return (
     <div className="grid min-h-dvh place-items-center p-4">
       <div className="card grid w-full max-w-4xl animate-rise overflow-hidden !rounded-3xl !shadow-float md:grid-cols-2">
-        <section className="flex flex-col justify-center bg-gradient-to-br from-violet-600 via-fuchsia-700 to-indigo-950 p-8 text-white md:p-12">
+        <section className="flex flex-col justify-center bg-slate-900 p-8 text-white md:p-12">
           <img src="/favicon.svg" alt="" className="mb-4 h-12 w-12 rounded-xl ring-1 ring-white/30" />
           <h1 className="text-4xl font-semibold tracking-tight">LocoMan</h1>
-          <p className="mt-3 text-lg leading-snug text-brand-100">Your AI travel guide. Type or talk, in English, Hindi or Hinglish.</p>
-          <ul className="mt-8 hidden space-y-3 text-sm text-brand-50 md:block [&>li]:rounded-xl [&>li]:bg-white/10 [&>li]:px-4 [&>li]:py-3">
+          <p className="mt-3 text-lg leading-snug text-slate-300">Your AI travel guide. Type or talk, in English, Hindi or Hinglish.</p>
+          <ul className="mt-8 hidden space-y-3 text-sm text-slate-100 md:block [&>li]:rounded-xl [&>li]:bg-white/10 [&>li]:px-4 [&>li]:py-3">
             <li>Day-by-day trip plans on a map</li>
             <li>Plan with friends and split costs</li>
             <li>Ask with a photo or your voice</li>
           </ul>
         </section>
         <section className="p-8 md:p-12">
-          <h2 className="text-gradient mb-6 text-2xl font-bold">{TITLES[mode]}</h2>
-          {joining && <p className="mb-4 rounded-xl bg-brand-50 px-3 py-2 text-sm text-brand-700 dark:bg-slate-800 dark:text-brand-100">Log in or create an account to join the trip.</p>}
+          <h2 className="mb-6 text-2xl font-semibold">{TITLES[mode]}</h2>
+          {joining && <p className="mb-4 rounded-xl bg-brand-50 px-3 py-2 text-sm text-brand-700 dark:bg-slate-800 dark:text-slate-300">Log in or create an account to join the trip.</p>}
           <form className="space-y-4" onSubmit={submit}>
             <label className="block text-sm font-medium">
               Username or email

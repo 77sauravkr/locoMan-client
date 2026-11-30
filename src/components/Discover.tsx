@@ -59,8 +59,9 @@ export default function Discover() {
       <ul className="grid gap-4 sm:grid-cols-2">
         {ideas.map((idea) => (
           <li key={idea.place} className="card flex animate-rise flex-col overflow-hidden">
-            <h3 className={`flex min-h-28 items-end p-4 text-2xl font-semibold text-white ${cover(idea.place)}`}>{idea.place}</h3>
+            <div className={`h-1.5 ${cover(idea.place)}`} aria-hidden="true" />
             <div className="flex flex-1 flex-col items-start p-4">
+            <h3 className="mb-1 text-2xl font-semibold">{idea.place}</h3>
             <p className="text-sm text-slate-500">{[idea.cost, idea.bestTime && `Best: ${idea.bestTime}`].filter(Boolean).join(" · ")}</p>
             <p className="mt-2">{idea.why}</p>
             <ul className="mt-2 list-disc pl-5 text-sm">{idea.highlights.map((h) => <li key={h}>{h}</li>)}</ul>

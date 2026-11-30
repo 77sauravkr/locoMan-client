@@ -78,7 +78,7 @@ export default function Sidebar({ chats, activeId, section = "", open, user, onC
   return (
     <>
       {open && <div className="fixed inset-0 z-20 bg-black/40 md:hidden" onClick={onClose} aria-hidden="true" />}
-      <aside className={`fixed inset-y-0 left-0 z-30 flex w-72 flex-col border-r border-white/60 bg-slate-50/90 backdrop-blur-xl transition dark:border-white/10 dark:bg-slate-900/90 md:bg-white/45 md:dark:bg-slate-900/40 md:visible md:static md:translate-x-0 ${open ? "visible translate-x-0" : "invisible -translate-x-full"}`}>
+      <aside className={`fixed inset-y-0 left-0 z-30 flex w-72 flex-col border-r border-slate-200/70 bg-slate-50 transition dark:border-slate-800 dark:bg-slate-900 md:bg-slate-100/50 md:dark:bg-slate-900/50 md:visible md:static md:translate-x-0 ${open ? "visible translate-x-0" : "invisible -translate-x-full"}`}>
         <div className="flex items-center gap-2.5 px-4 pb-3 pt-4">
           <img src="/favicon.svg" alt="" className="h-8 w-8 rounded-lg shadow-card" />
           <span className="flex-1 text-lg font-semibold tracking-tight">LocoMan</span>
@@ -112,7 +112,7 @@ export default function Sidebar({ chats, activeId, section = "", open, user, onC
           <button className="chip mx-3 mb-2" onClick={install}>Install app</button>
         )}
         <div className="flex items-center gap-2 border-t border-slate-200 p-3 dark:border-slate-800">
-          <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-gradient-to-br from-violet-500 to-pink-500 text-sm font-semibold uppercase text-white" aria-hidden="true">{user.username[0]}</span>
+          <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-slate-800 dark:bg-slate-700 text-sm font-semibold uppercase text-white" aria-hidden="true">{user.username[0]}</span>
           <span className="min-w-0 flex-1 truncate text-sm font-medium">{user.username}</span>
           <button className="icon-btn" onClick={onLogout} aria-label="Log out"><Icon name="logout" /></button>
         </div>

@@ -1,7 +1,7 @@
 import type { PublicPlan } from "../types";
 import { lazy, Suspense, useEffect, useState } from "react";
 import { api } from "../lib/api";
-import { cover } from "../lib/cover";
+import TripPass from "./TripPass";
 
 const TripMap = lazy(() => import("./TripMap"));
 
@@ -31,10 +31,7 @@ export default function PublicTrip({ token }: { token: string }) {
       {!trip && <p className={error ? "text-red-600" : "animate-pulse text-slate-500"}>{error || "Loading..."}</p>}
       {trip && (
         <>
-          <header className={`flex min-h-36 flex-col justify-end rounded-3xl p-5 text-white shadow-card ${cover(trip.destination || trip.title)}`}>
-            <h1 className="text-3xl font-semibold">{trip.title}</h1>
-            <p className="mt-1 text-sm text-white/90">{[trip.destination, trip.startDate, `${trip.days.length} day(s)`].filter(Boolean).join(" · ")}</p>
-          </header>
+          <TripPass as="h1" showNext={false} title={trip.title} destination={trip.destination} startDate={trip.startDate} days={trip.days} />
           {trip.days.some((d) => d.items.some((i) => i.lat !== undefined && i.lat !== null)) && (
             <Suspense fallback={null}><TripMap days={trip.days} /></Suspense>
           )}

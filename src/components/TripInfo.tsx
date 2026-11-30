@@ -9,12 +9,12 @@ import Wallet from "./Wallet";
 
 // WMO weather codes, grouped.
 function sky(code: number) {
-  if (code === 0) return "☀️ Clear";
-  if (code <= 3) return "⛅ Cloudy";
-  if (code <= 48) return "🌫️ Fog";
-  if (code <= 67 || (code >= 80 && code <= 82)) return "🌧️ Rain";
-  if (code <= 77 || code === 85 || code === 86) return "❄️ Snow";
-  return "⛈️ Storm";
+  if (code === 0) return "Clear";
+  if (code <= 3) return "Cloudy";
+  if (code <= 48) return "Fog";
+  if (code <= 67 || (code >= 80 && code <= 82)) return "Rain";
+  if (code <= 77 || code === 85 || code === 86) return "Snow";
+  return "Storm";
 }
 
 export default function TripInfo({ trip, userId, isOffline }: { trip: Trip; userId: string; isOffline: boolean }) {

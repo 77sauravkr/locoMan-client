@@ -3,10 +3,20 @@
 A Trusted Web Activity: the app opens https://locoman-client.vercel.app full screen using the
 phone's browser engine. There is no second code base. A web deploy updates the app too.
 
-## Get the APK
+## Install on a phone
 
-GitHub, Actions tab, "Android" workflow, latest run, artifact `locoman-apk`. Unzip it and open
-the `.apk` on the phone (allow installing from that source when asked).
+**[Download LocoMan.apk](https://github.com/77sauravkr/locoMan-client/releases/download/android/LocoMan.apk)** (Android 6 or newer, about 4.5 MB)
+
+1. Open this page on your Android phone and tap the download link.
+2. Tap the downloaded file. If Android asks, allow your browser to "install unknown apps", then go back.
+3. Tap **Install**. If Play Protect warns about an unknown developer, choose "Install anyway" only
+   if you downloaded it from this link.
+4. Open LocoMan and log in. It needs Chrome (or another up-to-date browser) on the phone.
+
+To update: the website updates the app by itself. A new APK is needed only when the Android files
+change; uninstall the old one first if Android says "App not installed".
+
+iPhone: open https://locoman-client.vercel.app in Safari, Share, Add to Home Screen.
 
 Without the steps below it is a test build and shows an address bar at the top.
 

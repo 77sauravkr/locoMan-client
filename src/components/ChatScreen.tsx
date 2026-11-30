@@ -198,12 +198,12 @@ export default function ChatScreen({ chatId, onChat, onChatFailed }: Props) {
           {!loading && messages.length === 0 && !pending && (
             <div className="m-auto w-full animate-rise text-center">
               <img src="/favicon.svg" alt="" className="mx-auto mb-5 h-16 w-16 rounded-2xl shadow-float" />
-              <h2 className="text-gradient text-3xl font-bold sm:text-5xl">Where to next?</h2>
+              <h2 className="text-3xl font-bold sm:text-5xl">Where to next?</h2>
               <p className="mt-2 text-lg text-slate-500">Ask by text or tap the mic.</p>
               <div className="mt-8 grid gap-3 sm:grid-cols-2">
                 {SUGGESTIONS.map((s) => (
                   <button key={s.text} className="card flex items-center gap-3 p-4 text-left text-sm font-medium transition hover:-translate-y-0.5 hover:shadow-float" onClick={() => send(s.text)}>
-                    <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-brand text-white shadow-glow"><Icon name={s.icon} /></span>
+                    <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-slate-100 text-brand-600 dark:bg-slate-800 dark:text-brand-400"><Icon name={s.icon} /></span>
                     {s.text}
                   </button>
                 ))}

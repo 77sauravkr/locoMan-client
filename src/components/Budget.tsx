@@ -43,7 +43,7 @@ export default function Budget({ trip, readOnly, onAdd, onRemove, onSave }: Prop
 
   return (
     <div className="space-y-5">
-      <p className="rounded-3xl bg-gradient-to-br from-violet-600 via-fuchsia-700 to-indigo-900 p-5 text-white shadow-float">Total spent: <strong className="mt-1 block text-4xl font-semibold tracking-tight">{rupees(total)}</strong></p>
+      <p className="card p-5 text-sm text-slate-500">Total spent: <strong className="mt-1 block text-5xl font-bold tracking-tighter text-slate-900 dark:text-white">{rupees(total)}</strong></p>
 
       <section>
         <h3 className="mb-2 font-semibold">People</h3>

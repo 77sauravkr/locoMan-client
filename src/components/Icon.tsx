@@ -1,6 +1,7 @@
 const PATHS = {
   menu: "M4 6h16M4 12h16M4 18h16",
   food: "M7 3v8a2 2 0 0 0 2 2v8M11 3v8a2 2 0 0 1-2 2M9 3v6M17 3c-2 2-3 5-2 9h2v9",
+  like: "M7 11v9H4v-9zM7 11l4-7a2 2 0 0 1 3 2l-1 4h6a2 2 0 0 1 2 2l-2 7a2 2 0 0 1-2 1H7",
   bag: "M6 8h12l1 12H5zM9 8V6a3 3 0 0 1 6 0v2",
   close: "M6 6l12 12M18 6L6 18",
   plus: "M12 5v14M5 12h14",

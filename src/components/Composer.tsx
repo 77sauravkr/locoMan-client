@@ -56,7 +56,7 @@ export default function Composer({ input, setInput, image, setImage, nearMe, onT
 
   return (
     <form onSubmit={submit} className="mx-auto w-full max-w-3xl px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
-      <div className="rounded-3xl border border-white/70 bg-white/70 p-2 shadow-float backdrop-blur-xl transition focus-within:border-brand-500 dark:border-white/10 dark:bg-white/[0.07]">
+      <div className="rounded-3xl border border-slate-200 bg-white/80 p-2 shadow-float backdrop-blur-xl transition focus-within:border-brand-500 dark:border-slate-800 dark:bg-slate-900/80">
         {image && (
           <div className="relative m-1 inline-block">
             <img src={image.preview} alt="Selected" className="h-20 rounded-lg object-cover" />
@@ -97,7 +97,7 @@ export default function Composer({ input, setInput, image, setImage, nearMe, onT
               <Icon name="stop" />
             </button>
           ) : (
-            <button className="icon-btn !bg-brand-600 bg-brand !text-white shadow-glow" disabled={busy || recording || empty} aria-label="Send">
+            <button className="icon-btn !bg-brand-600 !text-white" disabled={busy || recording || empty} aria-label="Send">
               <Icon name="send" />
             </button>
           )}

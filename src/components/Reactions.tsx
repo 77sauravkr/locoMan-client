@@ -28,8 +28,8 @@ export default function Reactions({ item, trip, actions }: { item: TripItem; tri
   return (
     <div className="mt-2 text-sm print:hidden">
       <div className="flex gap-2">
-        <button className={`chip !py-0.5 ${mine ? "!border-brand-600 !bg-brand-600 !text-white" : ""}`} aria-pressed={mine} onClick={() => actions.vote(itemId, !mine)} aria-label={`Vote for ${item.name}`}>👍 {votes.length}</button>
-        <button className="chip !py-0.5" aria-expanded={open} onClick={() => setOpen(!open)} aria-label={`Comments on ${item.name}`}>💬 {comments.length}</button>
+        <button className={`chip !py-0.5 ${mine ? "!border-brand-600 !bg-brand-600 !text-white" : ""}`} aria-pressed={mine} onClick={() => actions.vote(itemId, !mine)} aria-label={`Vote for ${item.name}`}><Icon name="like" className="mr-1 inline h-4 w-4 align-[-3px]" />{votes.length}</button>
+        <button className="chip !py-0.5" aria-expanded={open} onClick={() => setOpen(!open)} aria-label={`Comments on ${item.name}`}><Icon name="chat" className="mr-1 inline h-4 w-4 align-[-3px]" />{comments.length}</button>
       </div>
       {open && (
         <div className="mt-2 space-y-1">

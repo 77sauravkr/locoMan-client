@@ -115,7 +115,7 @@ test("a friend joins, votes and comments, and a public page hides private detail
 
   // The owner's page notices the change by itself.
   await page.getByRole("tab", { name: "Plan" }).click();
-  await expect(page.getByRole("button", { name: "Comments on Amber Fort" })).toHaveText("💬 1", { timeout: 15_000 });
+  await expect(page.getByRole("button", { name: "Comments on Amber Fort" })).toHaveText("1", { timeout: 15_000 });
 
   await page.getByRole("tab", { name: "Group" }).click();
   await page.getByRole("button", { name: "Publish" }).click();

@@ -60,7 +60,7 @@ type Props = Pick<ChatMessage, "role" | "text" | "image" | "hasImage"> & { strea
 function Message({ role, text, streaming, image, hasImage }: Props) {
   if (role === "user") {
     return (
-      <div className="max-w-[85%] animate-rise self-end whitespace-pre-wrap break-words rounded-3xl rounded-br-lg bg-brand-600 bg-brand px-4 py-2.5 text-white shadow-glow">
+      <div className="max-w-[85%] animate-rise self-end whitespace-pre-wrap break-words rounded-3xl rounded-br-lg bg-brand-600 px-4 py-2.5 text-white">
         {image ? (
           <img src={image} alt="You sent" className="mb-2 max-h-60 rounded-lg" />
         ) : (

@@ -35,3 +35,24 @@ jobs:
           name: locoman-apk
           path: android/app/build/outputs/apk/**/*.apk
           if-no-files-found: error
+
+  # Only from main: put the newest APK on the Releases page, at a link that never changes.
+  release:
+    needs: apk
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: locoman-apk
+          path: apk
+      - name: Publish the APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          cp "$(find apk -name '*.apk' | head -1)" LocoMan.apk
+          gh release view android -R "$REPO" >/dev/null 2>&1 || gh release create android -R "$REPO" --target "$GITHUB_SHA" --title "LocoMan for Android" --notes "Download LocoMan.apk on your phone. Steps: android/README.md"
+          gh release upload android LocoMan.apk -R "$REPO" --clobber

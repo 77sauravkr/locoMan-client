@@ -54,7 +54,20 @@ Full system design and roadmap: [server ARCHITECTURE.md](https://github.com/77sa
 
 ## Android app
 
-The same web app packaged for Android, no second code base: [android/README.md](android/README.md).
+**[Download LocoMan.apk](https://github.com/77sauravkr/locoMan-client/releases/download/android/LocoMan.apk)** (Android 6 or newer, about 4.5 MB)
+
+1. Open this page on your Android phone and tap the download link.
+2. Tap the downloaded file. If Android asks, allow your browser to "install unknown apps", then go back.
+3. Tap **Install**. If Play Protect warns about an unknown developer, choose "Install anyway" only
+   if you downloaded it from this link.
+4. Open LocoMan and log in. It needs Chrome (or another up-to-date browser) on the phone.
+
+To update: the website updates the app by itself. A new APK is needed only when the Android files
+change; uninstall the old one first if Android says "App not installed".
+
+iPhone: open https://locoman-client.vercel.app in Safari, Share, Add to Home Screen.
+
+How it is built: [android/README.md](android/README.md). It is the same web app, with no second code base.
 
 ## Run locally
 

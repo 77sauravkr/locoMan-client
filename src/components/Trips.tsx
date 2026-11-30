@@ -66,13 +66,13 @@ export default function Trips({ isOffline }: { isOffline: boolean }) {
       <section>
         <h2 className="mb-3 text-xl font-semibold">Saved trips</h2>
         {trips === null && <p className="animate-pulse text-slate-500">Loading...</p>}
-        {trips?.length === 0 && <p className="card border-dashed p-8 text-center text-sm text-slate-500">No trips yet.</p>}
+        {trips?.length === 0 && <p className="card border-dashed p-8 text-center text-sm text-slate-500">No trips yet. Where to first?</p>}
         <ul className="grid gap-4 sm:grid-cols-2">
           {trips?.map((t) => (
             <li key={t.id}>
-              <button className="card w-full overflow-hidden text-left transition hover:-translate-y-0.5 hover:shadow-float" onClick={() => navigate(`/trips/${t.id}`)}>
-                <span className={`block h-24 ${cover(t.destination || t.title)}`} aria-hidden="true" />
-                <span className="block p-4">
+              <button className="card flex w-full items-center gap-4 p-4 text-left transition hover:-translate-y-0.5 hover:shadow-float" onClick={() => navigate(`/trips/${t.id}`)}>
+                <span className={`grid h-14 w-14 shrink-0 place-items-center rounded-2xl text-xl font-semibold uppercase text-white ${cover(t.destination || t.title)}`} aria-hidden="true">{(t.destination || t.title)[0]}</span>
+                <span className="block min-w-0">
                   <span className="block font-semibold">{t.title}</span>
                   <span className="text-sm text-slate-500">{[t.destination, t.startDate, t.role === "member" && "shared with you"].filter(Boolean).join(" · ")}</span>
                 </span>
