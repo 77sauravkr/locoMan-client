@@ -61,14 +61,14 @@ iPhone: open the live site in Safari, then Share, Add to Home Screen.
 
 ```mermaid
 flowchart TD
-    A[Sign up or log in] --> B{What do you need?}
-    B -->|A question| C["Chat: text, photo or voice"]
+    A["Sign up or log<br/>in"] --> B{"What do you<br/>need?"}
+    B -->|A question| C["Chat: text,<br/>photo or voice"]
     B -->|Ideas| D[Discover]
-    B -->|A plan| E[My trips: Plan with AI or start empty]
+    B -->|A plan| E["My trips: Plan<br/>with AI or<br/>start empty"]
     C -->|Save as trip| E
     D -->|Plan this trip| E
-    E --> F[Edit, map, budget, packing, travel info]
-    F --> G["Invite friends or publish a read-only page"]
+    E --> F["Edit, map,<br/>budget,<br/>packing,<br/>travel info"]
+    F --> G["Invite friends<br/>or publish a<br/>read-only page"]
 ```
 
 ### A chat message
@@ -93,11 +93,11 @@ sequenceDiagram
 
 ```mermaid
 flowchart LR
-    T[Open trip] --> P["Every 10 s: ask for the last-change stamp"]
-    P -->|changed| R[Reload the trip]
-    T --> L["Copy saved on this device (no share links)"]
-    L -->|no network| O[Read-only trip opens]
-    E[Save an edit] --> V{Version still current?}
+    T[Open trip] --> P["Every 10 s:<br/>ask for the<br/>last-change<br/>stamp"]
+    P -->|changed| R["Reload the<br/>trip"]
+    T --> L["Copy saved on<br/>this device<br/>(no share<br/>links)"]
+    L -->|no network| O["Read-only trip<br/>opens"]
+    E[Save an edit] --> V{"Version still<br/>current?"}
     V -->|yes| S[Saved]
     V -->|no| R
 ```
@@ -107,15 +107,15 @@ flowchart LR
 ```mermaid
 flowchart TB
     subgraph Device["Phone or browser"]
-        UI["React pages: Chat, Discover, Trips, Account"]
-        LIB["lib: api, offline, countdown, split, route, ics, speech"]
-        SW["Service worker: offline app shell"]
-        LOCAL[("localStorage: saved trips<br/>IndexedDB: tickets")]
+        UI["React pages:<br/>Chat,<br/>Discover,<br/>Trips, Account"]
+        LIB["lib: api,<br/>offline,<br/>countdown,<br/>split, route,<br/>ics, speech"]
+        SW["Service<br/>worker:<br/>offline app<br/>shell"]
+        LOCAL[("localStorage:<br/>saved trips<br/>IndexedDB:<br/>tickets")]
         UI --> LIB
         LIB --> LOCAL
         SW --- UI
     end
-    APK["Android APK (Trusted Web Activity)"] --> UI
+    APK["Android APK<br/>(Trusted Web<br/>Activity)"] --> UI
     subgraph Vercel
         STATIC["Static client"]
         API["Express API"]
@@ -124,8 +124,8 @@ flowchart TB
     LIB -->|"/api rewrite, same origin"| API
     API --> DB[(MongoDB Atlas)]
     API --> AI[Google Gemini]
-    API --> EXT["Open-Meteo, OpenStreetMap, exchange rates"]
-    UI --> TILES[OpenStreetMap map tiles]
+    API --> EXT["Open-Meteo,<br/>OpenStreetMap,<br/>exchange rates"]
+    UI --> TILES["OpenStreetMap<br/>map tiles"]
 ```
 
 ### Files
